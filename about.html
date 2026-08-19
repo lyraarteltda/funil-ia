@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Funil de Vendas IA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7c66'/%3E%3Crect x='7' y='8' width='18' height='4' rx='1.5' fill='%23f4f1ea'/%3E%3Crect x='10' y='15' width='12' height='4' rx='1.5' fill='%23f4f1ea'/%3E%3Crect x='13' y='22' width='6' height='4' rx='1.5' fill='%23d99a3a'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --paper:#f4f1ea; --paper-2:#ece7db; --card:#fffefb; --ink:#161b1a; --ink-2:#384340;
+      --muted:#5f6b66; --faint:#8a938d; --line:#ddd6c7; --teal:#0e7c66; --teal-d:#0a5c4c;
+      --teal-tint:#eef6f2; --teal-soft:#d8ece5; --terra:#d97534; --gold:#a97e2f; --good:#1f9d57;
+      --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+    .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(1000px 600px at 82% -8%,rgba(14,124,102,.08),transparent 60%),radial-gradient(820px 520px at 6% 108%,rgba(217,117,52,.07),transparent 62%),var(--paper)}
+    .nav{display:flex;align-items:center;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line);background:rgba(244,241,234,.86);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+    .nav a{color:var(--teal-d);text-decoration:none;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px}
+    .nav a:hover{color:var(--teal)}
+    .wrap{max-width:760px;margin:0 auto;padding:52px 24px 40px;width:100%}
+    .hero{text-align:center;margin-bottom:40px}
+    .glyph{width:60px;height:60px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:var(--teal-tint);border:1px solid var(--teal-soft)}
+    .hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-bottom:12px}
+    .hero p{color:var(--muted);font-size:17px;max-width:540px;margin:0 auto}
+    .sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:18px;box-shadow:0 2px 8px rgba(22,27,26,.05)}
+    .sec h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+    .sec h2 .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--teal-d);background:var(--teal-tint);border:1px solid var(--teal-soft)}
+    .sec p,.sec li{color:var(--ink-2);font-size:15.5px;line-height:1.72}
+    .steps{list-style:none;counter-reset:s;padding:0}
+    .steps li{counter-increment:s;display:flex;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .steps li:last-child{border-bottom:none}
+    .steps li::before{content:counter(s);min-width:32px;height:32px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+    .byok{background:var(--teal-tint);border:1px solid var(--teal-soft);border-radius:13px;padding:18px 20px;margin-top:6px}
+    .byok strong{color:var(--good)}
+    .badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+    .badge{background:var(--teal-tint);color:var(--teal-d);border:1px solid var(--teal-soft);padding:5px 14px;border-radius:100px;font-size:13.5px;font-weight:700}
+    .cta{text-align:center;padding:34px 20px}
+    .cta a{display:inline-block;padding:16px 46px;background:var(--teal);color:#fff;border-radius:12px;font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--teal-d);transition:filter .15s,transform .08s}
+    .cta a:hover{filter:brightness(1.06)}
+    .cta a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--teal-d)}
+    .ft{text-align:center;padding:26px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+    .ft strong{color:var(--teal-d)}
+    .ft a{color:var(--muted);text-decoration:none;font-size:13px}
+    .ft a:hover{color:var(--teal-d);text-decoration:underline}
+    .sep{margin:0 8px;color:var(--faint)}
+    @media(max-width:600px){.wrap{padding:36px 16px}.nav{padding:14px 16px}.sec{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <nav class="nav">
+    <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Voltar para a ferramenta</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="glyph" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="4" y="6" width="26" height="5" rx="2" fill="#0e7c66"/><rect x="9" y="15" width="16" height="5" rx="2" fill="#0e7c66"/><rect x="13.5" y="24" width="7" height="5" rx="2" fill="#a97e2f"/></svg>
+      </div>
+      <h1>Funil de Vendas IA</h1>
+      <p>Monte a arquitetura do seu funil de vendas e projete o faturamento — com diagrama pronto para baixar.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span> O que faz</h2>
+      <p>O Funil de Vendas IA transforma a descrição do seu negócio em uma <strong>arquitetura de funil completa</strong> (escada de ofertas) e <strong>projeta o faturamento</strong> de ponta a ponta. A IA desenha as etapas — da isca à recorrência — com objetivo, oferta, preço e taxa de conversão de cada uma; a ferramenta calcula, de forma <strong>determinística e ao vivo</strong>, quantos leads e clientes cada etapa gera e quanto você fatura, e renderiza um <strong>diagrama de funil pronto para baixar</strong> em PNG.</p>
+      <div class="badges">
+        <span class="badge">OpenRouter (todos os modelos)</span>
+        <span class="badge">OpenAI</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Para quem</h2>
+      <p>Infoprodutores, coaches, mentores, agências e freelancers que vendem por funil / escada de ofertas e precisam <strong>planejar, projetar e apresentar</strong> a estrutura de vendas — antes de investir em tráfego.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span> Como usar</h2>
+      <ol class="steps">
+        <li><span>Descreva seu negócio: nicho/público, oferta principal e preço, objetivo e o volume de visitantes no topo do funil.</span></li>
+        <li><span>Escolha o modelo de IA e clique em <strong>Gerar</strong> — a IA monta a arquitetura do funil (etapas, ofertas, preços, CTAs e conversões sugeridas).</span></li>
+        <li><span>Ajuste ao vivo qualquer premissa (tráfego, preços, conversões) e veja a projeção de leads, clientes e faturamento recalcular na hora.</span></li>
+        <li><span>Baixe o diagrama do funil em PNG de alta resolução e copie o plano completo em texto.</span></li>
+        <li><span>Salve na biblioteca para reabrir, comparar cenários e refinar cada funil quando quiser.</span></li>
+      </ol>
+    </div>
+
+    <div class="sec">
+      <h2><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Suas chaves, seu controle</h2>
+      <div class="byok">
+        <p>Esta ferramenta usa o modelo <strong>BYOK (Bring Your Own Key)</strong>: você insere sua própria chave de API diretamente no navegador.</p>
+        <p style="margin-top:12px">Sua chave fica armazenada <strong>apenas no localStorage do seu navegador</strong>. Ela <strong>nunca</strong> é enviada para nossos servidores, nunca é salva em banco de dados e nunca sai do seu dispositivo. Você pode visualizar, alterar ou apagar sua chave a qualquer momento.</p>
+      </div>
+    </div>
+
+    <div class="cta"><a href="https://funilia.maestrosdaia.com">Acessar ferramenta</a></div>
+  </div>
+
+  <footer class="ft">
+    <p>Feito com carinho para a comunidade <strong>Maestros da IA</strong></p>
+    <p style="margin-top:8px"><a href="privacy-policy.html">Política de Privacidade</a><span class="sep">·</span><a href="data-deletion.html">Solicitar Exclusão de Dados</a></p>
+  </footer>
+</body>
+</html>
